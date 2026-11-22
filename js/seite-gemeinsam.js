@@ -4,7 +4,7 @@
 // selbst kein fetch, kein localStorage und keine Fachregeln.
 
 import { ladeTestdaten, laden, speichern } from "./datenzugriff.js";
-import { wandleTestdatenUm } from "./prozess.js";
+import { wandleTestdatenUm, pruefeDatenstand } from "./prozess.js";
 import {
   ladeSitzung, speichereSitzung, normalisiereSitzung,
   identitaetsOptionen, identitaetsBeschriftung, beschreibeSitzung,
@@ -20,6 +20,7 @@ import { renderKopfzeile, setzeSichtbar, zeigeMeldung, bestaetige } from "./dars
 async function holeDaten(jetzt) {
   const gespeichert = laden();
   if (gespeichert !== null) {
+    pruefeDatenstand(gespeichert);
     return gespeichert;
   }
   const roh = await ladeTestdaten();

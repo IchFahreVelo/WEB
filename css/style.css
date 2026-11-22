@@ -613,7 +613,7 @@ body {
   border-radius: var(--radius);
 }
 
-/* Tabelle: auf dem Handy als Karten, ab 48rem als echte Tabelle (G3.5) */
+/* Tabelle: auf Handy und Tablet als Karten, ab 64rem als echte Tabelle (G3.5) */
 .tabellenrahmen {
   inline-size: 100%;
   overflow-x: auto;
@@ -778,8 +778,8 @@ body {
   }
 }
 
-/* Ab 48rem: Tabelle als echte Tabelle */
-@media (min-width: 48rem) {
+/* Ab 64rem: Tabelle als echte Tabelle (darunter sind 8 bis 11 Spalten zu eng) */
+@media (min-width: 64rem) {
   .tabelle {
     display: table;
   }

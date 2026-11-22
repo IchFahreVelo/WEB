@@ -4,7 +4,7 @@
 // das Original bleibt unverändert. Entspricht dem AwarenessService aus dem PRG-Projekt.
 
 import {
-  STATUS, ENDZUSTAENDE, ROLLEN, UEBERGAENGE, AMPEL, AMPEL_WARNTAGE,
+  STATUS, STATUS_LISTE, ENDZUSTAENDE, ROLLEN, UEBERGAENGE, AMPEL, AMPEL_WARNTAGE,
 } from "./konstanten.js";
 import { addiereTage, datumAlsText, tageZwischen, zeitpunktAlsText } from "./datum.js";
 
@@ -442,6 +442,24 @@ export function loescheVersand(daten, id, rolle) {
     throw new Error(`Nur die Rolle ${ROLLEN.KV} kann Versände im Status «${STATUS.VERSENDET}» löschen.`);
   }
   return { ...daten, versaende: daten.versaende.filter((eintrag) => eintrag.id !== id) };
+}
+
+// ---------------------------------------------------------------- Prüfung des Datenstands
+
+/**
+ * Prüft, ob gespeicherte Daten zusammenpassen: jeder Versand gehört zu einer
+ * vorhandenen Kampagne, hat einen gültigen Status und einen Verlauf. So stürzt
+ * die Anzeige nicht ab, wenn jemand den Browser-Speicher von Hand verändert (U4.5).
+ * @param {{kampagnen: object[], versaende: object[]}} daten
+ * @throws {Error} mit verständlicher Meldung, wenn etwas nicht passt
+ */
+export function pruefeDatenstand(daten) {
+  const fehlerhaft = daten.versaende.find((versand) => findeKampagne(daten, versand.kampagneId) === undefined
+    || !STATUS_LISTE.includes(versand.status)
+    || !Array.isArray(versand.verlauf));
+  if (fehlerhaft !== undefined) {
+    throw new Error(`Die gespeicherten Daten passen nicht zusammen (Versand ${fehlerhaft.id}). Bitte «Testdaten neu laden» wählen.`);
+  }
 }
 
 // ---------------------------------------------------------------- Testdaten
