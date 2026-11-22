@@ -53,7 +53,9 @@
 
     <p class="leerzustand" id="kein-zugriff" hidden>Versände erfassen und bearbeiten darf nur die Rolle Kampagnenverantwortliche (KV). Wechseln Sie die Rolle in der Kopfzeile.</p>
 
-    <section class="karte" id="kv-bereich" aria-labelledby="titel-angaben">
+    <p class="ladezustand" id="ladezustand">Daten werden geladen …</p>
+
+    <section class="karte" id="kv-bereich" aria-labelledby="titel-angaben" hidden>
       <div class="karte__kopf">
         <h2 id="titel-angaben">Angaben zum Versand</h2>
       </div>
@@ -100,9 +102,10 @@
       <p>Alle eigenen Änderungen gehen verloren.</p>
       <div class="formular__aktionen">
         <button class="button button--gefahr" type="submit" value="ja">Ja, neu laden</button>
-        <button class="button button--sekundaer" type="submit" value="nein">Abbrechen</button>
+        <button class="button button--sekundaer" type="submit" value="nein" autofocus>Abbrechen</button>
       </div>
     </form>
   </dialog>
+  <script type="module" src="./js/seite-versand.js"></script>
 </body>
 </html>

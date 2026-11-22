@@ -2,7 +2,7 @@
 // Muster aus dem Unterricht: Container leeren (replaceChildren), pro Datensatz
 // createElement, Werte nur mit textContent (nie HTML-Text einsetzen, G4.5), appendChild.
 
-import { STATUS_KLASSE, AMPEL_KLASSE } from "./konstanten.js";
+import { STATUS, STATUS_KLASSE, AMPEL_KLASSE } from "./konstanten.js";
 import { formatiereZeitpunkt } from "./datum.js";
 
 const MELDUNGS_KLASSEN = ["meldung--erfolg", "meldung--fehler", "meldung--warnung"];
@@ -194,7 +194,112 @@ function erstellePerson(zeile) {
   return person;
 }
 
+/**
+ * Button mit Text, CSS-Klassen und Klick-Handler.
+ * @param {string} text sichtbarer Text
+ * @param {string[]} klassen z. B. ["button", "button--sekundaer"]
+ * @param {() => void} beiKlick
+ * @param {string} [beschriftung] genauer Name für Screenreader
+ * @returns {HTMLButtonElement}
+ */
+export function erstelleButton(text, klassen, beiKlick, beschriftung) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.classList.add(...klassen);
+  button.textContent = text;
+  if (beschriftung !== undefined) {
+    button.setAttribute("aria-label", beschriftung);
+  }
+  button.addEventListener("click", beiKlick);
+  return button;
+}
+
+// ---------------------------------------------------------------- Formularfehler
+
+/**
+ * Zeigt Fehler direkt beim Feld (U4.2): Text unter dem Feld, aria-invalid,
+ * Fokus aufs erste fehlerhafte Feld. Der Fehlertext steht in #fehler-<feldname>.
+ * @param {HTMLFormElement} formular
+ * @param {Object<string, string>} fehler Meldung pro Feldname
+ */
+export function zeigeFeldfehler(formular, fehler) {
+  leereFeldfehler(formular);
+  let erstesFeld = null;
+  for (const feld of formular.elements) {
+    const meldung = fehler[feld.name];
+    if (meldung === undefined) {
+      continue;
+    }
+    feld.setAttribute("aria-invalid", "true");
+    formular.querySelector(`#fehler-${feld.name}`).textContent = meldung;
+    if (erstesFeld === null) {
+      erstesFeld = feld;
+    }
+  }
+  if (erstesFeld !== null) {
+    erstesFeld.focus();
+  }
+}
+
+/**
+ * Entfernt alle Fehlermeldungen eines Formulars.
+ * @param {HTMLFormElement} formular
+ */
+export function leereFeldfehler(formular) {
+  for (const feld of formular.elements) {
+    feld.removeAttribute("aria-invalid");
+  }
+  for (const text of formular.querySelectorAll(".feld__fehler")) {
+    text.textContent = "";
+  }
+}
+
 // ---------------------------------------------------------------- Render-Funktionen
+
+/**
+ * Zeichnet die Kampagnenliste mit Kennzahlen und Buttons (US-01, US-04).
+ * @param {HTMLTableSectionElement} tbody
+ * @param {{kampagne: object, kennzahlen: object}[]} eintraege
+ * @param {{beiBearbeiten: (kampagne: object) => void, beiLoeschen: (kampagne: object) => void}} aktionen
+ */
+export function renderKampagnenliste(tbody, eintraege, aktionen) {
+  tbody.replaceChildren();
+  for (const { kampagne, kennzahlen } of eintraege) {
+    const tr = document.createElement("tr");
+    tr.append(
+      erstelleZelle("Kampagne", kampagne.bezeichnung),
+      erstelleZelle("Grad", kampagne.schwierigkeitsgrad),
+      erstelleZelle("Versanddatum", kampagne.versanddatum),
+      erstelleZelle("Frist", `${kampagne.schulungsfristTage} Tage`),
+      erstelleZelle(STATUS.VERSENDET, String(kennzahlen.versendet)),
+      erstelleZelle(STATUS.GEKLICKT, String(kennzahlen.geklickt)),
+      erstelleZelle("Klickquote", kennzahlen.klickquoteText),
+      erstelleZelle(STATUS.GEMELDET, String(kennzahlen.gemeldet)),
+      erstelleZelle("Offene Schulungen", String(kennzahlen.offeneSchulungen)),
+      erstelleZelle("Aufwand", kennzahlen.aufwandText),
+      erstelleZelle("Aktionen", erstelleKampagnenButtons(kampagne, aktionen)),
+    );
+    tbody.appendChild(tr);
+  }
+}
+
+/**
+ * Buttons «Bearbeiten» und «Löschen» für eine Kampagne.
+ * @param {object} kampagne
+ * @param {{beiBearbeiten: Function, beiLoeschen: Function}} aktionen
+ * @returns {HTMLDivElement}
+ */
+function erstelleKampagnenButtons(kampagne, aktionen) {
+  const leiste = document.createElement("div");
+  leiste.classList.add("buttonleiste");
+  leiste.append(
+    erstelleButton("Bearbeiten", ["button", "button--sekundaer", "button--klein"],
+      () => aktionen.beiBearbeiten(kampagne), `Kampagne ${kampagne.bezeichnung} bearbeiten`),
+    erstelleButton("Löschen", ["button", "button--gefahr", "button--klein"],
+      () => aktionen.beiLoeschen(kampagne), `Kampagne ${kampagne.bezeichnung} löschen`),
+  );
+  return leiste;
+}
 
 /**
  * Zeichnet die Versandliste (Tabelle, auf dem Handy Karten).
