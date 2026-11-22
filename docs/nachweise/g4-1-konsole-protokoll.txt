@@ -1,0 +1,8 @@
+[aktion] Verdächtige Mail melden: Danke, Ihre Meldung wurde erfasst
+[log] Start Kernprozess auf detail.html?id=1 (Anna Meier)
+[aktion] Klick erfassen: Der Klick wurde erfasst. Die Schulungsfrist läuft ab heute.
+[log] 1/3 KV: Klick erfasst
+[aktion] Schulung zuweisen: Die Schulung wurde zugewiesen.
+[log] 2/3 TL: Schulung zugewiesen
+[aktion] Schulung abschliessen: Die Schulung ist als abgeschlossen bestätigt.
+[log] 3/3 MA: Schulung abgeschlossen – Ende des Durchlaufs

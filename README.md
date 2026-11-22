@@ -277,12 +277,12 @@ Screenshots liegen in [`docs/nachweise/`](docs/nachweise/). Die Suchen beziehen 
 | G3.3 Media Query mit Layoutwechsel | Ja | ab `40rem` Formulare und Filter zweispaltig, ab `64rem` Karten → Tabelle |
 | G3.4 Navigation bei 375 px bedienbar | Ja | Screenshots wie G3.2: Navigation bricht um, alle Links und die Rollenauswahl sind sichtbar und bedienbar |
 | G3.5 Listen/Tabellen bei 375 px lesbar | Ja | `docs/nachweise/g3-375-index-liste.jpg`, `g3-375-kampagnen-liste.jpg`, `g3-375-detail-aktionen.jpg`: Tabellen als Karten mit Spaltennamen, Verlauf als Liste |
-| G4.1 Konsole ohne Fehler | TODO Gruppe | Screenshot `docs/nachweise/g4-1-konsole.png` nach vollständigem Durchlauf mit allen Rollen |
+| G4.1 Konsole ohne Fehler | Ja | Screenshot der Chrome-DevTools-Konsole `docs/nachweise/g4-1-konsole.png` nach dem Durchlauf mit allen Rollen (Mail melden als MA, dann Klick erfassen KV → Schulung zuweisen TL → Schulung abschliessen MA): keine Fehler, «No issues». Die Zeilen in der Konsole sind Markierungen der Schritte, die Meldungen der App stehen in `g4-1-konsole-protokoll.txt` |
 | G4.2 nur `const`/`let`, keine Inline-Handler | Ja | Suche nach `var ` und `onclick=` ergibt 0 Treffer |
 | G4.3 nur `===`/`!==` | Ja | Suche nach `==` und `!=` (ohne `===`/`!==`) ergibt 0 Treffer |
 | G4.4 keine Funktion über 40 Zeilen | Ja | längste Funktion hat 24 Zeilen |
 | G4.5 Ausgabe mit `textContent`/`createElement` | Ja | Suche nach `innerHTML` ergibt 0 Treffer, Container werden mit `replaceChildren()` geleert |
-| G5.1 Lighthouse Accessibility ≥ 80 | TODO Gruppe | Screenshot `docs/nachweise/g5-1-lighthouse.png` (Startseite) |
+| G5.1 Lighthouse Accessibility ≥ 80 | Ja | Startseite erreicht **100**: Screenshot `docs/nachweise/g5-1-lighthouse.jpg`, vollständiger Bericht `docs/nachweise/g5-1-lighthouse-bericht.html` (Lighthouse 13.6.0, Chrome) |
 | G5.2 Kernprozess mit Tastatur | Ja | Tab-Reihenfolge logisch, Dialoge mit `<dialog>`/`showModal()`, Escape schliesst, Ablauf KV → TL → MA mit Enter und Pfeiltasten durchspielbar |
 | G5.3 Fokus sichtbar | Ja | `:focus-visible` mit 3 px Rahmen für Links, Buttons und Felder; Suche nach `outline: none` ergibt 0 Treffer |
 | G5.4 alt-Text bzw. aria-label | Ja | Logo-SVG `aria-hidden="true"` mit Text daneben; «Details»- und Kampagnen-Buttons mit `aria-label` |
