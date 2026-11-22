@@ -452,12 +452,34 @@ body {
   align-items: flex-end;
 }
 
-/* Kennzahlen-Kacheln */
+/* Kennzahlen-Kacheln: so viele Spalten, wie Platz haben */
 .kennzahlen {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--abstand-3);
   margin: 0;
+}
+
+/* Person in der Liste: Name und E-Mail untereinander */
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow-wrap: anywhere;
+}
+
+.person__email {
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+}
+
+.trefferzahl {
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+}
+
+.trefferzahl:empty {
+  display: none;
 }
 
 .kachel {
@@ -739,10 +761,6 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .kennzahlen {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .angaben {
     grid-template-columns: 12rem 1fr;
   }
@@ -807,6 +825,10 @@ body {
 
   .tabelle td::before {
     content: none;
+  }
+
+  .person {
+    align-items: flex-start;
   }
 }
 

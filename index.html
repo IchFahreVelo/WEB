@@ -119,6 +119,7 @@
       </form>
 
       <p class="ladezustand" id="ladezustand">Daten werden geladen …</p>
+      <p class="trefferzahl" id="trefferzahl"></p>
       <div class="tabellenrahmen">
         <table class="tabelle">
           <thead>
@@ -144,5 +145,16 @@
     <p>Awareness Web · Projekt WEB I, gibb HF Informatik · Alle Personen sind erfunden.</p>
     <button class="button button--sekundaer button--klein" type="button" id="testdaten-laden">Testdaten neu laden</button>
   </footer>
+  <dialog class="dialog" id="testdaten-dialog" aria-labelledby="testdaten-titel">
+    <form method="dialog" class="dialog__inhalt">
+      <h2 id="testdaten-titel">Testdaten neu laden?</h2>
+      <p>Alle eigenen Änderungen gehen verloren.</p>
+      <div class="formular__aktionen">
+        <button class="button button--gefahr" type="submit" value="ja">Ja, neu laden</button>
+        <button class="button button--sekundaer" type="submit" value="nein">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./js/seite-uebersicht.js"></script>
 </body>
 </html>

@@ -130,7 +130,7 @@ export const ABTEILUNGEN = Object.freeze([
   "Verkauf",
 ]);
 
-/** Schlüssel im localStorage. */
+/** Schlüssel im Browser-Speicher. */
 export const STORAGE_KEYS = Object.freeze({
   DATEN: "awareness-daten",
   ROLLE: "awareness-rolle",
