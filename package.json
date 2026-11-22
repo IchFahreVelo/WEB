@@ -1,0 +1,9 @@
+{
+  "name": "awareness-web",
+  "private": true,
+  "description": "Nur für die automatisierten Tests. Die Webanwendung selbst braucht kein npm.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

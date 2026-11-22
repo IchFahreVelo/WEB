@@ -68,6 +68,7 @@ Der Verlauf unten auf der Detailseite zeigt jeden Schritt mit Zeitpunkt und Roll
 | Schrift, Icons | Systemschriften, ein eigenes Inline-SVG-Logo |
 | Backend, Datenbank | keines. Daten im Browser mit `localStorage`, Testdaten mit `fetch` aus einer JSON-Datei |
 | Browser | aktuelles Chrome oder Firefox |
+| Tests (Bonus) | eingebauter Test-Runner von Node.js (`node --test`), keine npm-Pakete; für den Start der Anwendung nicht nötig |
 
 ## 4. Daten und Status
 
@@ -133,6 +134,8 @@ data/testdaten.json erfundene Testdaten
 docs/               Spezifikation aus DTR II, Umsetzungsplan, nachweise/ für Screenshots
 img/favicon.svg     eigenes Icon
 js/                 ES-Module, siehe unten
+tests/              automatisierte Tests der Logikmodule (Bonus X3)
+package.json        nur für «npm test», keine Abhängigkeiten
 ```
 
 | Modul | Verantwortung |
@@ -229,7 +232,29 @@ Unterrichts. Die Arbeit lief in Phasen, nach jeder Phase haben wir das Ergebnis 
 
 ## 10. Bonus
 
-keine
+**X3 Automatisierte Tests.** In [`tests/`](tests/) liegen 29 Tests für die drei Logikmodule, geschrieben
+mit dem eingebauten Test-Runner von Node.js (`node:test`, `node:assert`). Es braucht keine npm-Pakete.
+
+```bash
+npm test
+```
+
+(gleichwertig: `node --test`, Node.js ab Version 20)
+
+| Datei | prüft |
+|---|---|
+| `tests/prozess.test.js` | alle 60 Kombinationen aus Status × Übergang × Rolle (genau 4 erlaubt), Klickdatum und Verlauf, Sicht von TL und MA, Frist, Ampel-Grenzen (0, 3, 4 Tage), Löschen mit Versänden, doppelte E-Mail, Konsistenz der Testdaten mit dem Zustandsdiagramm |
+| `tests/validierung.test.js` | Pflichtfelder, Datum in der Zukunft, Frist 0, negativer Aufwand, Kommazahl, ungültiges Datum, E-Mail ohne «@», Duplikat beim Erfassen und Bearbeiten |
+| `tests/auswertung.test.js` | Kennzahlen gegen Handrechnung, 0.0 % ohne Versände, kombinierte Filter, Sortierung mit leeren Fristen, CSV mit Anführungszeichen |
+
+Möglich sind diese Tests, weil `prozess.js`, `validierung.js` und `auswertung.js` kein DOM und keinen
+Speicher verwenden und die aktuelle Zeit als Parameter bekommen.
+
+**X4 Deployment (optional, noch nicht aktiviert).** Die Anwendung ist eine reine statische Seite mit
+relativen Pfaden und läuft deshalb ohne Änderung auf GitHub Pages: Repository auf GitHub → Settings →
+Pages → «Deploy from a branch», Branch `main`, Ordner `/ (root)` → Save. Nach etwa einer Minute ist sie
+unter `https://<benutzername>.github.io/<repository>/` erreichbar. Dafür muss das Repository öffentlich
+sein. Wird das aktiviert, kommt die Adresse hier hin.
 
 ## 11. Nachweis Basisanforderungen
 
