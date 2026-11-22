@@ -1,7 +1,12 @@
 # Umsetzungsplan Awareness Web (Phase 0)
 
 Grundlage: `docs/user-stories-und-uml.pdf` (User Stories, Use Case, Aktivität, Zustand, Sequenz)
-und `docs/change-canvas.pdf`. Stand: 22.11.2026. **Noch kein Code, wartet auf Freigabe.**
+und `docs/change-canvas.pdf`. Erstellt am 22.11.2026 vor der Umsetzung.
+
+**Stand Umsetzung (Phase 7):** Alle 8 Must-Stories, alle 4 Should-Stories und die Could-Story US-09
+(CSV) sind umgesetzt und im Browser getestet. Die Seitenaufteilung entspricht Abschnitt 5. Die Tabelle
+in Abschnitt 6 ist die Testanleitung für die Stichproben (U1.3–U1.5). Abweichungen stehen im README
+unter «Abweichungen».
 
 ## 1. Geschäftsprozess
 
@@ -80,7 +85,7 @@ im PRG-Projekt und werden nach JavaScript übertragen (PRG selbst bleibt unverä
 
 | ID | Prio | Seite / Funktion | So wird jedes AK in der Oberfläche getestet |
 |---|---|---|---|
-| US-01 | Must | kampagnen.html, `validiereKampagne`, `loescheKampagne` | AK1 Feld leer lassen → Meldung beim Feld. AK2 Datum morgen, Frist 0, Aufwand -5 → je Meldung beim Feld. AK3 Kampagne mit Versänden löschen → Meldung «… hat 4 Versände». AK4 speichern, F5 → noch da. |
+| US-01 | Must | kampagnen.html, `validiereKampagne`, `loescheKampagne` | AK1 Feld leer lassen → Meldung beim Feld. AK2 Datum morgen, Frist 0, Aufwand -5 → je Meldung beim Feld. AK3 Kampagne «Paketbenachrichtigung Q4» löschen → Meldung «… 5 Versände sind ihr zugeordnet». AK4 speichern, F5 → noch da. |
 | US-02 | Must | versand.html, `validiereVersand`, `erfasseVersand` | AK1 Name leer, E-Mail ohne «@» → Meldung; Abteilung als Auswahl. AK2 neuer Versand zeigt «Versendet». AK3 gleiche E-Mail in gleicher Kampagne → Meldung. AK4 Doppelklick auf Speichern → nur ein Datensatz. |
 | US-03 | Must | detail.html, `wechsleStatus` | AK1 Button nur bei «Versendet» aktiv, sonst deaktiviert; Logik wirft Fehler. AK2 Klickdatum = heute, Frist = Klickdatum + Fristtage, bleibt bei späteren Wechseln gleich. AK3 Verlauf zeigt Zeitpunkt + «KV». |
 | US-04 | Should | kampagnen.html, `berechneKennzahlen` | AK1 Versendet, Geklickt, Klickquote 1 Nachkommastelle, Gemeldet, offene Schulungen, Aufwand in Stunden. AK2 Kampagne ohne Versände → 0.0 %. |

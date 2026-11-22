@@ -14,7 +14,7 @@ export async function ladeTestdaten() {
   try {
     response = await fetch(TESTDATEN_URL);
   } catch {
-    throw new Error("Die Testdaten konnten nicht geladen werden. Läuft die Seite über einen lokalen Webserver (nicht file://)?");
+    throw new Error("Die Testdaten konnten nicht geladen werden. Ist der Webserver erreichbar? Die Seite muss über einen lokalen Webserver laufen, nicht über file://.");
   }
   if (!response.ok) {
     throw new Error(`Die Testdaten konnten nicht geladen werden (Status ${response.status}). Fehlt die Datei data/testdaten.json?`);
