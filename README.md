@@ -262,7 +262,7 @@ Screenshots liegen in [`docs/nachweise/`](docs/nachweise/). Die Suchen beziehen 
 
 | Prüfpunkt | Erfüllt | Nachweis |
 |---|---|---|
-| G1.1 W3C-Validator 0 Fehler | TODO Gruppe | Screenshots `docs/nachweise/g1-1-validator-index.png`, `-kampagnen.png`, `-versand.png`, `-detail.png` (validator.w3.org, «Validate by URI» oder Datei hochladen) |
+| G1.1 W3C-Validator 0 Fehler | Ja | Screenshots `docs/nachweise/g1-1-validator-index.jpg`, `g1-1-validator-kampagnen.jpg`, `g1-1-validator-versand.jpg`, `g1-1-validator-detail.jpg` (validator.w3.org/nu, Texteingabe): «No errors or warnings to show» auf allen vier Seiten |
 | G1.2 je ein `main` und ein `h1`, keine Ebene übersprungen | Ja | jede Seite: 1× `<main>`, 1× `<h1>`, darunter nur `<h2>` |
 | G1.3 mind. 4 semantische Elemente | Ja | `header`, `nav`, `main`, `section`, `footer`, `form`, `table`, `dialog` |
 | G1.4 Label und passender `type` | Ja | Anzahl Eingabefelder = Anzahl `<label for>` auf jeder Seite; `type="email"`, `date`, `number`, `search` |
