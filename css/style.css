@@ -1,0 +1,870 @@
+/* =============================================================
+   Awareness Web – ein Stylesheet für alle Seiten
+   Aufbau: 1 Reset, 2 Tokens, 3 Basis, 4 Seitenlayout,
+   5 Komponenten, 6 Media Queries, 7 Dunkelmodus, 8 Hilfsregeln
+   ============================================================= */
+
+/* ---------- 1 Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 2 Design-Tokens ---------- */
+:root {
+  /* Browser-Steuerelemente (Datum, Auswahl) passen sich Hell/Dunkel an */
+  color-scheme: light dark;
+
+  /* Farben */
+  --farbe-akzent: #1d4ed8;
+  --farbe-akzent-dunkel: #1e3a8a;
+  --farbe-auf-akzent: #ffffff;
+  --farbe-text: #1b1f27;
+  --farbe-text-leise: #556070;
+  --farbe-hintergrund: #f3f5f9;
+  --farbe-flaeche: #ffffff;
+  --farbe-flaeche-leise: #eef1f6;
+  --farbe-rand: #d5dbe5;
+  --farbe-fokus: #f59e0b;
+  --farbe-abdeckung: rgb(15 23 42 / 0.55);
+  --farbe-erfolg: #166534;
+  --farbe-erfolg-flaeche: #dcfce7;
+  --farbe-warnung: #92400e;
+  --farbe-warnung-flaeche: #fef3c7;
+  --farbe-fehler: #b91c1c;
+  --farbe-fehler-flaeche: #fee2e2;
+  --farbe-info: #1e40af;
+  --farbe-info-flaeche: #dbeafe;
+
+  /* Status-Badges: Fläche und Text pro Status */
+  --status-versendet-flaeche: #e0e7ff;
+  --status-versendet-text: #3730a3;
+  --status-geklickt-flaeche: #fee2e2;
+  --status-geklickt-text: #991b1b;
+  --status-gemeldet-flaeche: #dcfce7;
+  --status-gemeldet-text: #166534;
+  --status-zugewiesen-flaeche: #fef3c7;
+  --status-zugewiesen-text: #92400e;
+  --status-abgeschlossen-flaeche: #e2e8f0;
+  --status-abgeschlossen-text: #334155;
+
+  /* Ampel */
+  --ampel-rot: #dc2626;
+  --ampel-orange: #ea580c;
+  --ampel-gruen: #16a34a;
+  --ampel-keine: #94a3b8;
+
+  /* Abstände */
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.5rem;
+  --abstand-3: 0.75rem;
+  --abstand-4: 1rem;
+  --abstand-5: 1.5rem;
+  --abstand-6: 2.5rem;
+
+  /* Schrift */
+  --schrift-familie: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --schrift-klein: 0.875rem;
+  --schrift-basis: 1rem;
+  --schrift-gross: 1.25rem;
+  --schrift-titel: 1.75rem;
+  --schrift-kennzahl: 1.75rem;
+
+  /* Formen */
+  --radius: 0.5rem;
+  --radius-gross: 0.875rem;
+  --radius-rund: 999px;
+  --rand-breite: 1px;
+  --schatten: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 12px rgb(15 23 42 / 0.06);
+  --inhalt-breite: 75rem;
+}
+
+/* ---------- 3 Basis ---------- */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift-familie);
+  font-size: var(--schrift-basis);
+  line-height: 1.5;
+  color: var(--farbe-text);
+  background: var(--farbe-hintergrund);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--abstand-3);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--schrift-titel);
+}
+
+h2 {
+  font-size: var(--schrift-gross);
+}
+
+h3 {
+  font-size: var(--schrift-basis);
+}
+
+p {
+  margin: 0 0 var(--abstand-3);
+}
+
+a {
+  color: var(--farbe-akzent);
+}
+
+a:hover {
+  color: var(--farbe-akzent-dunkel);
+}
+
+/* Sichtbarer Fokus für alle bedienbaren Elemente (G5.3) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: 2px;
+}
+
+/* ---------- 4 Seitenlayout (Grid mit benannten Bereichen) ---------- */
+body {
+  display: grid;
+  min-block-size: 100vh;
+  /* minmax(0, 1fr): breite Tabellen dürfen die Spalte nicht aufblähen,
+     sie scrollen stattdessen in ihrem Rahmen */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "kopf"
+    "inhalt"
+    "fuss";
+}
+
+.kopfzeile {
+  grid-area: kopf;
+}
+
+.inhalt {
+  grid-area: inhalt;
+}
+
+.fusszeile {
+  grid-area: fuss;
+}
+
+/* Kopfzeile: Marke, Navigation, Rollenwahl (Flexbox, bricht um) */
+.kopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3) var(--abstand-5);
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border-block-end: var(--rand-breite) solid var(--farbe-rand);
+}
+
+.marke {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-size: var(--schrift-gross);
+  font-weight: 700;
+  color: var(--farbe-text);
+  text-decoration: none;
+}
+
+.marke__icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.marke__schild {
+  fill: var(--farbe-akzent);
+}
+
+.marke__haken {
+  fill: none;
+  stroke: var(--farbe-flaeche);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navliste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navlink {
+  display: block;
+  padding: var(--abstand-2) var(--abstand-3);
+  border-radius: var(--radius);
+  color: var(--farbe-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navlink:hover {
+  color: var(--farbe-akzent);
+  background: var(--farbe-flaeche-leise);
+}
+
+.navlink[aria-current="page"] {
+  color: var(--farbe-akzent);
+  background: var(--farbe-info-flaeche);
+}
+
+.rollenwahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2) var(--abstand-3);
+  inline-size: 100%;
+}
+
+.rollenwahl__feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  flex: 1 1 12rem;
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+}
+
+/* Hauptinhalt */
+.inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+  inline-size: 100%;
+  max-inline-size: var(--inhalt-breite);
+  margin-inline: auto;
+  padding: var(--abstand-5) var(--abstand-4);
+}
+
+/* Gruppe von Karten innerhalb von main, gleicher Abstand wie main selbst */
+.inhalt__bereich {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.seitenkopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.seitenkopf__text {
+  margin: 0;
+  color: var(--farbe-text-leise);
+}
+
+/* Fusszeile */
+.fusszeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  padding: var(--abstand-4);
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+  background: var(--farbe-flaeche);
+  border-block-start: var(--rand-breite) solid var(--farbe-rand);
+}
+
+.fusszeile p {
+  margin: 0;
+}
+
+/* ---------- 5 Komponenten ---------- */
+
+/* Karte: weisse Fläche für jeden Abschnitt */
+.karte {
+  padding: var(--abstand-5) var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border: var(--rand-breite) solid var(--farbe-rand);
+  border-radius: var(--radius-gross);
+  box-shadow: var(--schatten);
+}
+
+.karte__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--abstand-2);
+  margin-block-end: var(--abstand-4);
+}
+
+.karte__kopf h2 {
+  margin: 0;
+}
+
+/* Buttons und Button-Links */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-2);
+  min-block-size: 2.5rem;
+  padding: var(--abstand-2) var(--abstand-4);
+  border: var(--rand-breite) solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primaer {
+  color: var(--farbe-auf-akzent);
+  background: var(--farbe-akzent);
+}
+
+.button--primaer:hover {
+  color: var(--farbe-auf-akzent);
+  background: var(--farbe-akzent-dunkel);
+}
+
+.button--sekundaer {
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche);
+  border-color: var(--farbe-rand);
+}
+
+.button--sekundaer:hover {
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche-leise);
+}
+
+.button--gefahr {
+  color: var(--farbe-auf-akzent);
+  background: var(--farbe-fehler);
+}
+
+.button--gefahr:hover {
+  color: var(--farbe-auf-akzent);
+  background: var(--status-geklickt-text);
+}
+
+.button--klein {
+  min-block-size: 2rem;
+  padding: var(--abstand-1) var(--abstand-3);
+  font-size: var(--schrift-klein);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.buttonleiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+/* Formulare */
+.formular {
+  display: grid;
+  gap: var(--abstand-4);
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.feld label,
+.feld__label {
+  font-weight: 600;
+}
+
+.feld__hinweis {
+  margin: 0;
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+}
+
+.eingabe {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: var(--abstand-2) var(--abstand-3);
+  font: inherit;
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche);
+  border: var(--rand-breite) solid var(--farbe-rand);
+  border-radius: var(--radius);
+}
+
+.eingabe[aria-invalid="true"] {
+  border-color: var(--farbe-fehler);
+  background: var(--farbe-fehler-flaeche);
+}
+
+.feld__fehler {
+  margin: 0;
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+  color: var(--farbe-fehler);
+}
+
+.feld__fehler:empty {
+  display: none;
+}
+
+.formular__aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+/* Filterleiste */
+.filterleiste {
+  display: grid;
+  gap: var(--abstand-3);
+  margin-block-end: var(--abstand-4);
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche-leise);
+  border-radius: var(--radius);
+}
+
+.filterleiste__aktionen {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Kennzahlen-Kacheln */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--abstand-3);
+  margin: 0;
+}
+
+.kachel {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--abstand-1);
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche-leise);
+  border-radius: var(--radius);
+}
+
+.kachel__wert {
+  margin: 0;
+  font-size: var(--schrift-kennzahl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kachel__titel {
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+}
+
+/* Badges für Status und Ampel: immer Text, nie nur Farbe */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  padding: 0.125rem var(--abstand-2);
+  border-radius: var(--radius-rund);
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--versendet {
+  color: var(--status-versendet-text);
+  background: var(--status-versendet-flaeche);
+}
+
+.badge--geklickt {
+  color: var(--status-geklickt-text);
+  background: var(--status-geklickt-flaeche);
+}
+
+.badge--gemeldet {
+  color: var(--status-gemeldet-text);
+  background: var(--status-gemeldet-flaeche);
+}
+
+.badge--zugewiesen {
+  color: var(--status-zugewiesen-text);
+  background: var(--status-zugewiesen-flaeche);
+}
+
+.badge--abgeschlossen {
+  color: var(--status-abgeschlossen-text);
+  background: var(--status-abgeschlossen-flaeche);
+}
+
+/* Ampel: farbiger Punkt plus Text */
+.ampel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-weight: 600;
+}
+
+.ampel::before {
+  content: "";
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--radius-rund);
+  background: var(--ampel-keine);
+}
+
+.ampel--rot::before {
+  background: var(--ampel-rot);
+}
+
+.ampel--orange::before {
+  background: var(--ampel-orange);
+}
+
+.ampel--gruen::before {
+  background: var(--ampel-gruen);
+}
+
+/* Meldungszone: Rückmeldung nach jeder Aktion (G5.5) */
+.meldung {
+  margin: 0;
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius);
+  border-inline-start: 4px solid var(--farbe-info);
+  color: var(--farbe-info);
+  background: var(--farbe-info-flaeche);
+  font-weight: 600;
+}
+
+.meldung:empty {
+  display: none;
+}
+
+.meldung--erfolg {
+  color: var(--farbe-erfolg);
+  background: var(--farbe-erfolg-flaeche);
+  border-color: var(--farbe-erfolg);
+}
+
+.meldung--fehler {
+  color: var(--farbe-fehler);
+  background: var(--farbe-fehler-flaeche);
+  border-color: var(--farbe-fehler);
+}
+
+.meldung--warnung {
+  color: var(--farbe-warnung);
+  background: var(--farbe-warnung-flaeche);
+  border-color: var(--farbe-warnung);
+}
+
+/* Lade- und Leerzustand */
+.ladezustand,
+.leerzustand {
+  margin: 0;
+  padding: var(--abstand-5) var(--abstand-4);
+  text-align: center;
+  color: var(--farbe-text-leise);
+  background: var(--farbe-flaeche-leise);
+  border: var(--rand-breite) dashed var(--farbe-rand);
+  border-radius: var(--radius);
+}
+
+/* Tabelle: auf dem Handy als Karten, ab 48rem als echte Tabelle (G3.5) */
+.tabellenrahmen {
+  inline-size: 100%;
+  overflow-x: auto;
+}
+
+.tabelle {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle thead {
+  display: none;
+}
+
+.tabelle,
+.tabelle tbody,
+.tabelle tr,
+.tabelle td {
+  display: block;
+}
+
+.tabelle tr {
+  margin-block-end: var(--abstand-3);
+  padding: var(--abstand-2) var(--abstand-3);
+  background: var(--farbe-flaeche);
+  border: var(--rand-breite) solid var(--farbe-rand);
+  border-radius: var(--radius);
+}
+
+.tabelle td {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-2);
+  padding: var(--abstand-2) 0;
+  border-block-end: var(--rand-breite) solid var(--farbe-flaeche-leise);
+}
+
+.tabelle td:last-child {
+  border-block-end: 0;
+}
+
+/* Spaltenname vor dem Wert, aus data-label */
+.tabelle td::before {
+  content: attr(data-label);
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+  color: var(--farbe-text-leise);
+}
+
+/* Definitionsliste für Detailangaben */
+.angaben {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--abstand-1) var(--abstand-4);
+  margin: 0;
+}
+
+.angaben dt {
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+  color: var(--farbe-text-leise);
+}
+
+.angaben dd {
+  margin: 0 0 var(--abstand-3);
+}
+
+/* Statusverlauf als Zeitleiste */
+.verlauf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verlauf__eintrag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  padding: var(--abstand-3) var(--abstand-4);
+  border-inline-start: 4px solid var(--farbe-akzent);
+  background: var(--farbe-flaeche-leise);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.verlauf__zeit {
+  font-size: var(--schrift-klein);
+  color: var(--farbe-text-leise);
+}
+
+/* Zurück-Link oben auf Unterseiten */
+.zuruecklink {
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+/* Bestätigungsdialog */
+.dialog {
+  inline-size: min(28rem, calc(100% - 2rem));
+  padding: var(--abstand-5);
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche);
+  border: var(--rand-breite) solid var(--farbe-rand);
+  border-radius: var(--radius-gross);
+  box-shadow: var(--schatten);
+}
+
+.dialog__inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.dialog__inhalt h2,
+.dialog__inhalt p {
+  margin: 0;
+}
+
+.dialog::backdrop {
+  background: var(--farbe-abdeckung);
+}
+
+/* ---------- 6 Media Queries (Mobile first) ---------- */
+
+/* Tablet: zweispaltige Formulare, vier Kacheln, Kopfzeile in einer Reihe */
+@media (min-width: 40rem) {
+  .rollenwahl {
+    inline-size: auto;
+  }
+
+  .formular {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feld--breit,
+  .formular__aktionen {
+    grid-column: 1 / -1;
+  }
+
+  .filterleiste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kennzahlen {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .angaben {
+    grid-template-columns: 12rem 1fr;
+  }
+
+  .angaben dd {
+    margin-block-end: var(--abstand-2);
+  }
+
+  .inhalt {
+    padding: var(--abstand-6) var(--abstand-5);
+  }
+
+  .karte {
+    padding: var(--abstand-5);
+  }
+}
+
+/* Ab 48rem: Tabelle als echte Tabelle */
+@media (min-width: 48rem) {
+  .tabelle {
+    display: table;
+  }
+
+  .tabelle thead {
+    display: table-header-group;
+  }
+
+  .tabelle tbody {
+    display: table-row-group;
+  }
+
+  .tabelle tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tabelle th,
+  .tabelle td {
+    display: table-cell;
+    padding: var(--abstand-3);
+    text-align: start;
+    vertical-align: middle;
+    border-block-end: var(--rand-breite) solid var(--farbe-rand);
+  }
+
+  .tabelle th {
+    font-size: var(--schrift-klein);
+    color: var(--farbe-text-leise);
+    background: var(--farbe-flaeche-leise);
+  }
+
+  .tabelle td:last-child {
+    border-block-end: var(--rand-breite) solid var(--farbe-rand);
+  }
+
+  .tabelle tbody tr:hover {
+    background: var(--farbe-flaeche-leise);
+  }
+
+  .tabelle td::before {
+    content: none;
+  }
+}
+
+/* Desktop: Filter in einer Reihe */
+@media (min-width: 64rem) {
+  .filterleiste {
+    grid-template-columns: 2fr repeat(3, 1fr) auto;
+  }
+}
+
+/* Weniger Bewegung, falls gewünscht */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---------- 7 Dunkelmodus: ändert nur Variablen ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --farbe-akzent: #93b4ff;
+    --farbe-akzent-dunkel: #c3d4ff;
+    --farbe-auf-akzent: #0f172a;
+    --farbe-text: #e6e9ef;
+    --farbe-text-leise: #a7b0be;
+    --farbe-hintergrund: #0f141c;
+    --farbe-flaeche: #181f2a;
+    --farbe-flaeche-leise: #222b38;
+    --farbe-rand: #343f50;
+    --farbe-fokus: #fbbf24;
+    --farbe-erfolg: #86efac;
+    --farbe-erfolg-flaeche: #14361f;
+    --farbe-warnung: #fcd34d;
+    --farbe-warnung-flaeche: #3d2c0b;
+    --farbe-fehler: #fca5a5;
+    --farbe-fehler-flaeche: #3f1717;
+    --farbe-info: #bfdbfe;
+    --farbe-info-flaeche: #1c2b4a;
+
+    --status-versendet-flaeche: #2b2f63;
+    --status-versendet-text: #c7d2fe;
+    --status-geklickt-flaeche: #4a1b1b;
+    --status-geklickt-text: #fecaca;
+    --status-gemeldet-flaeche: #14361f;
+    --status-gemeldet-text: #bbf7d0;
+    --status-zugewiesen-flaeche: #3d2c0b;
+    --status-zugewiesen-text: #fde68a;
+    --status-abgeschlossen-flaeche: #2a3343;
+    --status-abgeschlossen-text: #cbd5e1;
+
+    --schatten: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* ---------- 8 Hilfsregeln ---------- */
+/* Das hidden-Attribut muss auch gegen display-Regeln oben gewinnen,
+   darum steht diese Regel ganz am Schluss. */
+[hidden] {
+  display: none;
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Awareness Web: Übersicht der Phishing-Simulationen mit Status, Ampel und Kennzahlen.">
+  <title>Übersicht – Awareness Web</title>
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="kopfzeile">
+    <a class="marke" href="./index.html">
+      <svg class="marke__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="marke__schild" d="M16 2 4 6.5v8.2C4 22.3 9.1 28.3 16 30c6.9-1.7 12-7.7 12-15.3V6.5z"/>
+        <path class="marke__haken" d="M10.5 16.2 14.4 20l7.1-8"/>
+      </svg>
+      <span>Awareness Web</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="navliste">
+        <li><a class="navlink" href="./index.html" aria-current="page">Übersicht</a></li>
+        <li><a class="navlink" href="./kampagnen.html" data-nur-rolle="KV">Kampagnen</a></li>
+        <li><a class="navlink" href="./versand.html" data-nur-rolle="KV">Versand erfassen</a></li>
+      </ul>
+    </nav>
+    <form class="rollenwahl" id="rollenwahl" aria-label="Rolle simulieren">
+      <div class="rollenwahl__feld">
+        <label for="rolle">Rolle</label>
+        <select class="eingabe" id="rolle" name="rolle">
+          <option value="KV">Kampagnenverantwortliche (KV)</option>
+          <option value="TL">Teamleitung (TL)</option>
+          <option value="MA">Mitarbeitende (MA)</option>
+        </select>
+      </div>
+      <div class="rollenwahl__feld" id="identitaet-feld" hidden>
+        <label for="identitaet" id="identitaet-label">Abteilung</label>
+        <select class="eingabe" id="identitaet" name="identitaet">
+          <option value="">Bitte wählen</option>
+        </select>
+      </div>
+    </form>
+  </header>
+
+  <main class="inhalt" id="inhalt">
+    <div class="seitenkopf">
+      <h1>Übersicht Versände</h1>
+      <p class="seitenkopf__text" id="ansicht-text">Alle Versände aller Kampagnen</p>
+    </div>
+
+    <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+
+    <section class="karte" aria-labelledby="titel-auswertung">
+      <div class="karte__kopf">
+        <h2 id="titel-auswertung">Auswertung</h2>
+      </div>
+      <dl class="kennzahlen" id="kennzahlen"></dl>
+    </section>
+
+    <section class="karte" id="bereich-schulungen" aria-labelledby="titel-schulungen" hidden>
+      <div class="karte__kopf">
+        <h2 id="titel-schulungen">Meine offenen Schulungen</h2>
+      </div>
+      <div class="tabellenrahmen">
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th scope="col">Kampagne</th>
+              <th scope="col">Klickdatum</th>
+              <th scope="col">Frist</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="schulungen-liste"></tbody>
+        </table>
+      </div>
+      <p class="leerzustand" id="schulungen-leer" hidden>Sie haben keine offenen Schulungen.</p>
+    </section>
+
+    <section class="karte" aria-labelledby="titel-liste">
+      <div class="karte__kopf">
+        <h2 id="titel-liste">Versände</h2>
+        <div class="buttonleiste">
+          <button class="button button--sekundaer button--klein" type="button" id="csv-export" hidden>Überfällige als CSV</button>
+          <a class="button button--primaer button--klein" href="./versand.html" data-nur-rolle="KV">Versand erfassen</a>
+        </div>
+      </div>
+
+      <form class="filterleiste" id="filter" aria-label="Versände filtern und sortieren">
+        <div class="feld">
+          <label for="filter-suche">Suche</label>
+          <input class="eingabe" type="search" id="filter-suche" name="suche" placeholder="Name oder E-Mail">
+        </div>
+        <div class="feld">
+          <label for="filter-status">Status</label>
+          <select class="eingabe" id="filter-status" name="status">
+            <option value="">Alle Status</option>
+          </select>
+        </div>
+        <div class="feld">
+          <label for="filter-ampel">Ampel</label>
+          <select class="eingabe" id="filter-ampel" name="ampel">
+            <option value="">Alle Ampeln</option>
+          </select>
+        </div>
+        <div class="feld">
+          <label for="filter-sortierung">Sortierung</label>
+          <select class="eingabe" id="filter-sortierung" name="sortierung">
+            <option value="frist-auf">Schulungsfrist, früheste zuerst</option>
+            <option value="frist-ab">Schulungsfrist, späteste zuerst</option>
+            <option value="name-auf">Name A–Z</option>
+            <option value="name-ab">Name Z–A</option>
+          </select>
+        </div>
+        <div class="filterleiste__aktionen">
+          <button class="button button--sekundaer" type="reset">Filter zurücksetzen</button>
+        </div>
+      </form>
+
+      <p class="ladezustand" id="ladezustand">Daten werden geladen …</p>
+      <div class="tabellenrahmen">
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th scope="col">Person</th>
+              <th scope="col">Abteilung</th>
+              <th scope="col">Kampagne</th>
+              <th scope="col">Status</th>
+              <th scope="col">Klickdatum</th>
+              <th scope="col">Schulungsfrist</th>
+              <th scope="col">Ampel</th>
+              <th scope="col">Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="versand-liste"></tbody>
+        </table>
+      </div>
+      <p class="leerzustand" id="versand-leer" hidden></p>
+    </section>
+  </main>
+
+  <footer class="fusszeile">
+    <p>Awareness Web · Projekt WEB I, gibb HF Informatik · Alle Personen sind erfunden.</p>
+    <button class="button button--sekundaer button--klein" type="button" id="testdaten-laden">Testdaten neu laden</button>
+  </footer>
+</body>
+</html>

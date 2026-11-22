@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Awareness Web: Kampagnen erfassen, bearbeiten, löschen und auswerten.">
+  <title>Kampagnen – Awareness Web</title>
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="kopfzeile">
+    <a class="marke" href="./index.html">
+      <svg class="marke__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="marke__schild" d="M16 2 4 6.5v8.2C4 22.3 9.1 28.3 16 30c6.9-1.7 12-7.7 12-15.3V6.5z"/>
+        <path class="marke__haken" d="M10.5 16.2 14.4 20l7.1-8"/>
+      </svg>
+      <span>Awareness Web</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="navliste">
+        <li><a class="navlink" href="./index.html">Übersicht</a></li>
+        <li><a class="navlink" href="./kampagnen.html" aria-current="page" data-nur-rolle="KV">Kampagnen</a></li>
+        <li><a class="navlink" href="./versand.html" data-nur-rolle="KV">Versand erfassen</a></li>
+      </ul>
+    </nav>
+    <form class="rollenwahl" id="rollenwahl" aria-label="Rolle simulieren">
+      <div class="rollenwahl__feld">
+        <label for="rolle">Rolle</label>
+        <select class="eingabe" id="rolle" name="rolle">
+          <option value="KV">Kampagnenverantwortliche (KV)</option>
+          <option value="TL">Teamleitung (TL)</option>
+          <option value="MA">Mitarbeitende (MA)</option>
+        </select>
+      </div>
+      <div class="rollenwahl__feld" id="identitaet-feld" hidden>
+        <label for="identitaet" id="identitaet-label">Abteilung</label>
+        <select class="eingabe" id="identitaet" name="identitaet">
+          <option value="">Bitte wählen</option>
+        </select>
+      </div>
+    </form>
+  </header>
+
+  <main class="inhalt" id="inhalt">
+    <div class="seitenkopf">
+      <h1>Kampagnen</h1>
+      <p class="seitenkopf__text">Phishing-Simulationen planen und ihre Wirkung messen</p>
+    </div>
+
+    <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+
+    <p class="leerzustand" id="kein-zugriff" hidden>Diese Seite ist der Rolle Kampagnenverantwortliche (KV) vorbehalten. Wechseln Sie die Rolle in der Kopfzeile.</p>
+
+    <div class="inhalt__bereich" id="kv-bereich">
+      <section class="karte" aria-labelledby="titel-gesamt">
+        <div class="karte__kopf">
+          <h2 id="titel-gesamt">Gesamtauswertung aller Kampagnen</h2>
+        </div>
+        <dl class="kennzahlen" id="gesamt-kennzahlen"></dl>
+      </section>
+
+      <section class="karte" aria-labelledby="titel-formular">
+        <div class="karte__kopf">
+          <h2 id="titel-formular">Neue Kampagne erfassen</h2>
+        </div>
+        <form class="formular" id="kampagne-formular" novalidate>
+          <div class="feld feld--breit">
+            <label for="bezeichnung">Bezeichnung</label>
+            <input class="eingabe" type="text" id="bezeichnung" name="bezeichnung" autocomplete="off" aria-describedby="fehler-bezeichnung">
+            <p class="feld__fehler" id="fehler-bezeichnung"></p>
+          </div>
+          <div class="feld">
+            <label for="schwierigkeitsgrad">Schwierigkeitsgrad</label>
+            <select class="eingabe" id="schwierigkeitsgrad" name="schwierigkeitsgrad" aria-describedby="fehler-schwierigkeitsgrad">
+              <option value="">Bitte wählen</option>
+            </select>
+            <p class="feld__fehler" id="fehler-schwierigkeitsgrad"></p>
+          </div>
+          <div class="feld">
+            <label for="versanddatum">Versanddatum</label>
+            <input class="eingabe" type="date" id="versanddatum" name="versanddatum" aria-describedby="hinweis-versanddatum fehler-versanddatum">
+            <p class="feld__hinweis" id="hinweis-versanddatum">Heute oder in der Vergangenheit</p>
+            <p class="feld__fehler" id="fehler-versanddatum"></p>
+          </div>
+          <div class="feld">
+            <label for="schulungsfristTage">Schulungsfrist (Tage)</label>
+            <input class="eingabe" type="number" id="schulungsfristTage" name="schulungsfristTage" min="1" step="1" inputmode="numeric" aria-describedby="fehler-schulungsfristTage">
+            <p class="feld__fehler" id="fehler-schulungsfristTage"></p>
+          </div>
+          <div class="feld">
+            <label for="schulungsaufwandMinuten">Schulungsaufwand (Minuten)</label>
+            <input class="eingabe" type="number" id="schulungsaufwandMinuten" name="schulungsaufwandMinuten" min="1" step="1" inputmode="numeric" aria-describedby="fehler-schulungsaufwandMinuten">
+            <p class="feld__fehler" id="fehler-schulungsaufwandMinuten"></p>
+          </div>
+          <div class="formular__aktionen">
+            <button class="button button--primaer" type="submit" id="kampagne-speichern">Kampagne speichern</button>
+            <button class="button button--sekundaer" type="button" id="kampagne-abbrechen" hidden>Bearbeiten abbrechen</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="karte" aria-labelledby="titel-kampagnen">
+        <div class="karte__kopf">
+          <h2 id="titel-kampagnen">Kampagnen und Kennzahlen</h2>
+        </div>
+        <p class="ladezustand" id="ladezustand">Daten werden geladen …</p>
+        <div class="tabellenrahmen">
+          <table class="tabelle">
+            <thead>
+              <tr>
+                <th scope="col">Kampagne</th>
+                <th scope="col">Grad</th>
+                <th scope="col">Versanddatum</th>
+                <th scope="col">Frist</th>
+                <th scope="col">Versendet</th>
+                <th scope="col">Geklickt</th>
+                <th scope="col">Klickquote</th>
+                <th scope="col">Gemeldet</th>
+                <th scope="col">Offene Schulungen</th>
+                <th scope="col">Aufwand</th>
+                <th scope="col">Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="kampagnen-liste"></tbody>
+          </table>
+        </div>
+        <p class="leerzustand" id="kampagnen-leer" hidden>Noch keine Kampagnen erfasst. Erfassen Sie die erste Kampagne im Formular oben.</p>
+      </section>
+    </div>
+
+    <dialog class="dialog" id="loeschen-dialog" aria-labelledby="loeschen-titel">
+      <form method="dialog" class="dialog__inhalt">
+        <h2 id="loeschen-titel">Kampagne löschen?</h2>
+        <p id="loeschen-text">Die Kampagne wird endgültig gelöscht.</p>
+        <div class="formular__aktionen">
+          <button class="button button--gefahr" type="submit" value="ja">Ja, löschen</button>
+          <button class="button button--sekundaer" type="submit" value="nein">Abbrechen</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="fusszeile">
+    <p>Awareness Web · Projekt WEB I, gibb HF Informatik · Alle Personen sind erfunden.</p>
+    <button class="button button--sekundaer button--klein" type="button" id="testdaten-laden">Testdaten neu laden</button>
+  </footer>
+</body>
+</html>

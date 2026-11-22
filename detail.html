@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Awareness Web: Detailansicht eines Versands mit Statusaktionen und Verlauf.">
+  <title>Versand-Detail – Awareness Web</title>
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="kopfzeile">
+    <a class="marke" href="./index.html">
+      <svg class="marke__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="marke__schild" d="M16 2 4 6.5v8.2C4 22.3 9.1 28.3 16 30c6.9-1.7 12-7.7 12-15.3V6.5z"/>
+        <path class="marke__haken" d="M10.5 16.2 14.4 20l7.1-8"/>
+      </svg>
+      <span>Awareness Web</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="navliste">
+        <li><a class="navlink" href="./index.html">Übersicht</a></li>
+        <li><a class="navlink" href="./kampagnen.html" data-nur-rolle="KV">Kampagnen</a></li>
+        <li><a class="navlink" href="./versand.html" data-nur-rolle="KV">Versand erfassen</a></li>
+      </ul>
+    </nav>
+    <form class="rollenwahl" id="rollenwahl" aria-label="Rolle simulieren">
+      <div class="rollenwahl__feld">
+        <label for="rolle">Rolle</label>
+        <select class="eingabe" id="rolle" name="rolle">
+          <option value="KV">Kampagnenverantwortliche (KV)</option>
+          <option value="TL">Teamleitung (TL)</option>
+          <option value="MA">Mitarbeitende (MA)</option>
+        </select>
+      </div>
+      <div class="rollenwahl__feld" id="identitaet-feld" hidden>
+        <label for="identitaet" id="identitaet-label">Abteilung</label>
+        <select class="eingabe" id="identitaet" name="identitaet">
+          <option value="">Bitte wählen</option>
+        </select>
+      </div>
+    </form>
+  </header>
+
+  <main class="inhalt" id="inhalt">
+    <a class="zuruecklink" href="./index.html">← Zur Übersicht</a>
+    <div class="seitenkopf">
+      <h1 id="seitentitel">Versand-Detail</h1>
+      <p class="seitenkopf__text" id="detail-untertitel">Daten, Aktionen und Statusverlauf</p>
+    </div>
+
+    <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+
+    <p class="ladezustand" id="ladezustand">Daten werden geladen …</p>
+    <p class="leerzustand" id="kein-zugriff" hidden></p>
+
+    <div class="inhalt__bereich" id="detail-bereich" hidden>
+      <section class="karte" aria-labelledby="titel-angaben">
+        <div class="karte__kopf">
+          <h2 id="titel-angaben">Angaben</h2>
+        </div>
+        <dl class="angaben" id="angaben"></dl>
+      </section>
+
+      <section class="karte" aria-labelledby="titel-aktionen">
+        <div class="karte__kopf">
+          <h2 id="titel-aktionen">Aktionen</h2>
+        </div>
+        <div class="buttonleiste" id="aktionen"></div>
+        <p class="feld__hinweis" id="aktionen-hinweis"></p>
+      </section>
+
+      <section class="karte" aria-labelledby="titel-verlauf">
+        <div class="karte__kopf">
+          <h2 id="titel-verlauf">Statusverlauf</h2>
+        </div>
+        <ol class="verlauf" id="verlauf"></ol>
+      </section>
+    </div>
+
+    <dialog class="dialog" id="loeschen-dialog" aria-labelledby="loeschen-titel">
+      <form method="dialog" class="dialog__inhalt">
+        <h2 id="loeschen-titel">Versand löschen?</h2>
+        <p id="loeschen-text">Der Versand wird endgültig gelöscht.</p>
+        <div class="formular__aktionen">
+          <button class="button button--gefahr" type="submit" value="ja">Ja, löschen</button>
+          <button class="button button--sekundaer" type="submit" value="nein">Abbrechen</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="fusszeile">
+    <p>Awareness Web · Projekt WEB I, gibb HF Informatik · Alle Personen sind erfunden.</p>
+    <button class="button button--sekundaer button--klein" type="button" id="testdaten-laden">Testdaten neu laden</button>
+  </footer>
+</body>
+</html>

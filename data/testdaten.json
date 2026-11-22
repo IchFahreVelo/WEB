@@ -1,0 +1,132 @@
+{
+  "hinweis": "Erfundene Testdaten. Alle Daten sind relativ zu heute angegeben (vorTagen) und werden beim Laden in echte Daten umgerechnet.",
+  "kampagnen": [
+    { "id": 1, "bezeichnung": "Paketbenachrichtigung Q4", "schwierigkeitsgrad": "Mittel", "versandVorTagen": 30, "schulungsfristTage": 14, "schulungsaufwandMinuten": 20 },
+    { "id": 2, "bezeichnung": "Offene Rechnung Buchhaltung", "schwierigkeitsgrad": "Schwer", "versandVorTagen": 10, "schulungsfristTage": 7, "schulungsaufwandMinuten": 30 },
+    { "id": 3, "bezeichnung": "Passwort läuft ab", "schwierigkeitsgrad": "Leicht", "versandVorTagen": 3, "schulungsfristTage": 21, "schulungsaufwandMinuten": 15 },
+    { "id": 4, "bezeichnung": "Neue Homeoffice-Regelung", "schwierigkeitsgrad": "Mittel", "versandVorTagen": 1, "schulungsfristTage": 10, "schulungsaufwandMinuten": 25 }
+  ],
+  "versaende": [
+    {
+      "id": 1, "kampagneId": 1, "mitarbeiterName": "Anna Meier", "mitarbeiterEmail": "anna.meier@beispiel.ch", "abteilung": "Sekretariat",
+      "status": "Versendet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 30, "uhrzeit": "08:00", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" }
+      ]
+    },
+    {
+      "id": 2, "kampagneId": 1, "mitarbeiterName": "Bruno Keller", "mitarbeiterEmail": "bruno.keller@beispiel.ch", "abteilung": "Hausdienst",
+      "status": "Geklickt", "klickVorTagen": 25,
+      "verlauf": [
+        { "vorTagen": 30, "uhrzeit": "08:00", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 25, "uhrzeit": "10:42", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" }
+      ]
+    },
+    {
+      "id": 3, "kampagneId": 1, "mitarbeiterName": "Carla Sutter", "mitarbeiterEmail": "carla.sutter@beispiel.ch", "abteilung": "Informatik",
+      "status": "Gemeldet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 30, "uhrzeit": "08:00", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 29, "uhrzeit": "07:55", "rolle": "MA", "statusAlt": "Versendet", "statusNeu": "Gemeldet" }
+      ]
+    },
+    {
+      "id": 4, "kampagneId": 1, "mitarbeiterName": "David Frei", "mitarbeiterEmail": "david.frei@beispiel.ch", "abteilung": "Verkauf",
+      "status": "SchulungZugewiesen", "klickVorTagen": 12,
+      "verlauf": [
+        { "vorTagen": 30, "uhrzeit": "08:00", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 12, "uhrzeit": "14:10", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" },
+        { "vorTagen": 11, "uhrzeit": "09:30", "rolle": "TL", "statusAlt": "Geklickt", "statusNeu": "SchulungZugewiesen" }
+      ]
+    },
+    {
+      "id": 5, "kampagneId": 1, "mitarbeiterName": "Eva Lang", "mitarbeiterEmail": "eva.lang@beispiel.ch", "abteilung": "Verkauf",
+      "status": "SchulungAbgeschlossen", "klickVorTagen": 20,
+      "verlauf": [
+        { "vorTagen": 30, "uhrzeit": "08:00", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 20, "uhrzeit": "11:05", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" },
+        { "vorTagen": 19, "uhrzeit": "08:45", "rolle": "TL", "statusAlt": "Geklickt", "statusNeu": "SchulungZugewiesen" },
+        { "vorTagen": 5, "uhrzeit": "16:20", "rolle": "MA", "statusAlt": "SchulungZugewiesen", "statusNeu": "SchulungAbgeschlossen" }
+      ]
+    },
+    {
+      "id": 6, "kampagneId": 2, "mitarbeiterName": "Fritz Weber", "mitarbeiterEmail": "fritz.weber@beispiel.ch", "abteilung": "Buchhaltung",
+      "status": "Geklickt", "klickVorTagen": 9,
+      "verlauf": [
+        { "vorTagen": 10, "uhrzeit": "07:30", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 9, "uhrzeit": "08:12", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" }
+      ]
+    },
+    {
+      "id": 7, "kampagneId": 2, "mitarbeiterName": "Gina Roth", "mitarbeiterEmail": "gina.roth@beispiel.ch", "abteilung": "Buchhaltung",
+      "status": "SchulungZugewiesen", "klickVorTagen": 5,
+      "verlauf": [
+        { "vorTagen": 10, "uhrzeit": "07:30", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 5, "uhrzeit": "13:48", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" },
+        { "vorTagen": 4, "uhrzeit": "10:00", "rolle": "TL", "statusAlt": "Geklickt", "statusNeu": "SchulungZugewiesen" }
+      ]
+    },
+    {
+      "id": 8, "kampagneId": 2, "mitarbeiterName": "Hans Bauer", "mitarbeiterEmail": "hans.bauer@beispiel.ch", "abteilung": "Einkauf",
+      "status": "Versendet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 10, "uhrzeit": "07:30", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" }
+      ]
+    },
+    {
+      "id": 9, "kampagneId": 2, "mitarbeiterName": "Iris Steiner", "mitarbeiterEmail": "iris.steiner@beispiel.ch", "abteilung": "Einkauf",
+      "status": "Gemeldet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 10, "uhrzeit": "07:30", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 9, "uhrzeit": "09:03", "rolle": "MA", "statusAlt": "Versendet", "statusNeu": "Gemeldet" }
+      ]
+    },
+    {
+      "id": 10, "kampagneId": 2, "mitarbeiterName": "Anna Meier", "mitarbeiterEmail": "anna.meier@beispiel.ch", "abteilung": "Sekretariat",
+      "status": "Gemeldet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 10, "uhrzeit": "07:30", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 8, "uhrzeit": "15:27", "rolle": "MA", "statusAlt": "Versendet", "statusNeu": "Gemeldet" }
+      ]
+    },
+    {
+      "id": 11, "kampagneId": 3, "mitarbeiterName": "Jonas Widmer", "mitarbeiterEmail": "jonas.widmer@beispiel.ch", "abteilung": "Schulleitung",
+      "status": "Geklickt", "klickVorTagen": 1,
+      "verlauf": [
+        { "vorTagen": 3, "uhrzeit": "08:15", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 1, "uhrzeit": "11:40", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" }
+      ]
+    },
+    {
+      "id": 12, "kampagneId": 3, "mitarbeiterName": "Karin Zbinden", "mitarbeiterEmail": "karin.zbinden@beispiel.ch", "abteilung": "Informatik",
+      "status": "SchulungZugewiesen", "klickVorTagen": 2,
+      "verlauf": [
+        { "vorTagen": 3, "uhrzeit": "08:15", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 2, "uhrzeit": "09:58", "rolle": "KV", "statusAlt": "Versendet", "statusNeu": "Geklickt" },
+        { "vorTagen": 1, "uhrzeit": "08:30", "rolle": "TL", "statusAlt": "Geklickt", "statusNeu": "SchulungZugewiesen" }
+      ]
+    },
+    {
+      "id": 13, "kampagneId": 3, "mitarbeiterName": "Leo Marti", "mitarbeiterEmail": "leo.marti@beispiel.ch", "abteilung": "Lehrpersonen",
+      "status": "Versendet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 3, "uhrzeit": "08:15", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" }
+      ]
+    },
+    {
+      "id": 14, "kampagneId": 3, "mitarbeiterName": "Bruno Keller", "mitarbeiterEmail": "bruno.keller@beispiel.ch", "abteilung": "Hausdienst",
+      "status": "Gemeldet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 3, "uhrzeit": "08:15", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" },
+        { "vorTagen": 2, "uhrzeit": "07:20", "rolle": "MA", "statusAlt": "Versendet", "statusNeu": "Gemeldet" }
+      ]
+    },
+    {
+      "id": 15, "kampagneId": 3, "mitarbeiterName": "Gina Roth", "mitarbeiterEmail": "gina.roth@beispiel.ch", "abteilung": "Buchhaltung",
+      "status": "Versendet", "klickVorTagen": null,
+      "verlauf": [
+        { "vorTagen": 3, "uhrzeit": "08:15", "rolle": "KV", "statusAlt": null, "statusNeu": "Versendet" }
+      ]
+    }
+  ]
+}

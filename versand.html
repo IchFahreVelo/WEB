@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Awareness Web: Versand einer Simulations-Mail erfassen oder bearbeiten.">
+  <title>Versand erfassen – Awareness Web</title>
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="kopfzeile">
+    <a class="marke" href="./index.html">
+      <svg class="marke__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="marke__schild" d="M16 2 4 6.5v8.2C4 22.3 9.1 28.3 16 30c6.9-1.7 12-7.7 12-15.3V6.5z"/>
+        <path class="marke__haken" d="M10.5 16.2 14.4 20l7.1-8"/>
+      </svg>
+      <span>Awareness Web</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="navliste">
+        <li><a class="navlink" href="./index.html">Übersicht</a></li>
+        <li><a class="navlink" href="./kampagnen.html" data-nur-rolle="KV">Kampagnen</a></li>
+        <li><a class="navlink" href="./versand.html" aria-current="page" data-nur-rolle="KV">Versand erfassen</a></li>
+      </ul>
+    </nav>
+    <form class="rollenwahl" id="rollenwahl" aria-label="Rolle simulieren">
+      <div class="rollenwahl__feld">
+        <label for="rolle">Rolle</label>
+        <select class="eingabe" id="rolle" name="rolle">
+          <option value="KV">Kampagnenverantwortliche (KV)</option>
+          <option value="TL">Teamleitung (TL)</option>
+          <option value="MA">Mitarbeitende (MA)</option>
+        </select>
+      </div>
+      <div class="rollenwahl__feld" id="identitaet-feld" hidden>
+        <label for="identitaet" id="identitaet-label">Abteilung</label>
+        <select class="eingabe" id="identitaet" name="identitaet">
+          <option value="">Bitte wählen</option>
+        </select>
+      </div>
+    </form>
+  </header>
+
+  <main class="inhalt" id="inhalt">
+    <a class="zuruecklink" href="./index.html">← Zur Übersicht</a>
+    <div class="seitenkopf">
+      <h1 id="seitentitel">Versand erfassen</h1>
+      <p class="seitenkopf__text">Eine Person erhält die Simulations-Mail einer Kampagne</p>
+    </div>
+
+    <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+
+    <p class="leerzustand" id="kein-zugriff" hidden>Versände erfassen und bearbeiten darf nur die Rolle Kampagnenverantwortliche (KV). Wechseln Sie die Rolle in der Kopfzeile.</p>
+
+    <section class="karte" id="kv-bereich" aria-labelledby="titel-angaben">
+      <div class="karte__kopf">
+        <h2 id="titel-angaben">Angaben zum Versand</h2>
+      </div>
+      <form class="formular" id="versand-formular" novalidate>
+        <div class="feld feld--breit">
+          <label for="kampagneId">Kampagne</label>
+          <select class="eingabe" id="kampagneId" name="kampagneId" aria-describedby="fehler-kampagneId">
+            <option value="">Bitte wählen</option>
+          </select>
+          <p class="feld__fehler" id="fehler-kampagneId"></p>
+        </div>
+        <div class="feld">
+          <label for="mitarbeiterName">Name</label>
+          <input class="eingabe" type="text" id="mitarbeiterName" name="mitarbeiterName" autocomplete="off" aria-describedby="fehler-mitarbeiterName">
+          <p class="feld__fehler" id="fehler-mitarbeiterName"></p>
+        </div>
+        <div class="feld">
+          <label for="mitarbeiterEmail">E-Mail</label>
+          <input class="eingabe" type="email" id="mitarbeiterEmail" name="mitarbeiterEmail" autocomplete="off" aria-describedby="fehler-mitarbeiterEmail">
+          <p class="feld__fehler" id="fehler-mitarbeiterEmail"></p>
+        </div>
+        <div class="feld">
+          <label for="abteilung">Abteilung</label>
+          <select class="eingabe" id="abteilung" name="abteilung" aria-describedby="fehler-abteilung">
+            <option value="">Bitte wählen</option>
+          </select>
+          <p class="feld__fehler" id="fehler-abteilung"></p>
+        </div>
+        <div class="formular__aktionen">
+          <button class="button button--primaer" type="submit" id="versand-speichern">Versand speichern</button>
+          <a class="button button--sekundaer" href="./index.html">Abbrechen</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="fusszeile">
+    <p>Awareness Web · Projekt WEB I, gibb HF Informatik · Alle Personen sind erfunden.</p>
+    <button class="button button--sekundaer button--klein" type="button" id="testdaten-laden">Testdaten neu laden</button>
+  </footer>
+</body>
+</html>
