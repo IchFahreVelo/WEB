@@ -366,6 +366,49 @@ export function renderKennzahlen(liste, kacheln) {
 }
 
 /**
+ * Link, der wie ein Button aussieht (z. B. «Bearbeiten» → andere Seite).
+ * @param {string} text
+ * @param {string} adresse
+ * @returns {HTMLAnchorElement}
+ */
+export function erstelleButtonLink(text, adresse) {
+  const link = document.createElement("a");
+  link.classList.add("button", "button--sekundaer");
+  link.href = adresse;
+  link.textContent = text;
+  return link;
+}
+
+/**
+ * Zeichnet Angaben als Definitionsliste (Begriff und Wert).
+ * @param {HTMLDListElement} liste
+ * @param {{titel: string, wert: string|Node}[]} angaben
+ */
+export function renderAngaben(liste, angaben) {
+  liste.replaceChildren();
+  for (const angabe of angaben) {
+    const begriff = document.createElement("dt");
+    begriff.textContent = angabe.titel;
+    const wert = document.createElement("dd");
+    if (angabe.wert instanceof Node) {
+      wert.appendChild(angabe.wert);
+    } else {
+      wert.textContent = angabe.wert ?? "–";
+    }
+    liste.append(begriff, wert);
+  }
+}
+
+/**
+ * Setzt die fertigen Buttons und Links in die Aktionsleiste.
+ * @param {HTMLElement} leiste
+ * @param {HTMLElement[]} elemente
+ */
+export function renderAktionen(leiste, elemente) {
+  leiste.replaceChildren(...elemente);
+}
+
+/**
  * Zeichnet den Statusverlauf als Liste (U2.4, US-13).
  * @param {HTMLOListElement} liste
  * @param {{zeitpunkt: string, rolle: string, statusAlt: string|null, statusNeu: string}[]} verlauf
