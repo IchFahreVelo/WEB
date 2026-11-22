@@ -273,10 +273,10 @@ Screenshots liegen in [`docs/nachweise/`](docs/nachweise/). Die Suchen beziehen 
 | G2.4 kein `!important` | Ja | Suche nach `!important` ergibt 0 Treffer |
 | G2.5 gleiche Komponenten gleich | Ja | `.button`, `.eingabe`, `.karte`, `.badge`, `.meldung` je einmal definiert und auf allen Seiten verwendet |
 | G3.1 viewport-Meta-Tag | Ja | in allen vier HTML-Dateien im `<head>` |
-| G3.2 kein horizontales Scrollen bei 375 px | TODO Gruppe | Screenshots `docs/nachweise/g3-375-index.png`, `-kampagnen.png`, `-versand.png`, `-detail.png` |
+| G3.2 kein horizontales Scrollen bei 375 px | Ja | Screenshots `docs/nachweise/g3-375-index-oben.jpg`, `g3-375-kampagnen-oben.jpg`, `g3-375-versand.jpg`, `g3-375-detail-oben.jpg` (Ansicht 375 × 812 px); zusätzlich gemessen: `scrollWidth` = 375 px auf allen vier Seiten |
 | G3.3 Media Query mit Layoutwechsel | Ja | ab `40rem` Formulare und Filter zweispaltig, ab `64rem` Karten → Tabelle |
-| G3.4 Navigation bei 375 px bedienbar | TODO Gruppe | Screenshots wie G3.2 (Navigation bricht um, alle Links sichtbar) |
-| G3.5 Listen/Tabellen bei 375 px lesbar | TODO Gruppe | Screenshots wie G3.2 (Tabellen als Karten mit Spaltennamen) |
+| G3.4 Navigation bei 375 px bedienbar | Ja | Screenshots wie G3.2: Navigation bricht um, alle Links und die Rollenauswahl sind sichtbar und bedienbar |
+| G3.5 Listen/Tabellen bei 375 px lesbar | Ja | `docs/nachweise/g3-375-index-liste.jpg`, `g3-375-kampagnen-liste.jpg`, `g3-375-detail-aktionen.jpg`: Tabellen als Karten mit Spaltennamen, Verlauf als Liste |
 | G4.1 Konsole ohne Fehler | TODO Gruppe | Screenshot `docs/nachweise/g4-1-konsole.png` nach vollständigem Durchlauf mit allen Rollen |
 | G4.2 nur `const`/`let`, keine Inline-Handler | Ja | Suche nach `var ` und `onclick=` ergibt 0 Treffer |
 | G4.3 nur `===`/`!==` | Ja | Suche nach `==` und `!=` (ohne `===`/`!==`) ergibt 0 Treffer |
